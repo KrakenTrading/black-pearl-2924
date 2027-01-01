@@ -217,9 +217,9 @@ footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
   <div class="wrap">
     <span class="brand">THE BLACK <span>PEARL</span></span>
     <a class="nl" href="#timeline">Timeline</a>
-    <a class="nl" href="#readiness">Readiness</a>
+    <a class="nl" href="#readiness">Form</a>
     <a class="nl" href="#training">Training</a>
-    <a class="nl" href="#checklist">Checklist</a>
+    <a class="nl" href="#actions">Actions</a>
     <a class="nl" href="#join">Join Us</a>
     <a class="nl" href="leadership.html">Leadership</a>
   </div>
@@ -298,54 +298,13 @@ footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
   </div>
 </section>
 
-<!-- ================= READINESS ================= -->
 <section id="readiness">
   <div class="wrap reveal">
-    <p class="kicker">Readiness</p>
-    <h2>Where the fleet stands</h2>
+    <p class="kicker">Readiness form</p>
+    <h2>Not counted yet?</h2>
     <div class="rule"></div>
-    <p class="lede">Snapshot from the KvK readiness survey, <strong>1 January 2027 —
-      40 responses</strong>. If you haven't filled it in, you're not counted.</p>
-
-    <div class="grid c4" style="margin-top:36px">
-      <div class="card stat"><b><em data-count="40">40</em></b><span>survey responses<br>(1 Jan 2027)</span></div>
-      <div class="card stat"><b data-count="9">9</b><span>rally / garrison leads<br>+ 9 backups</span></div>
-      <div class="card stat"><b><em data-count="79">79</em>+</b><span>farm accounts<br>feeding the fleet</span></div>
-      <div class="card stat"><b><em data-count="27">27</em>+</b><span>filler accounts<br>for flags &amp; garrisons</span></div>
-    </div>
-
-    <div class="card bars" style="margin-top:16px">
-      <h3 style="margin-bottom:20px">Coverage gaps</h3>
-      <div class="bar-row">
-        <div class="bl"><b>Pilot cover</b><span>5 of 40 have a pilot</span></div>
-        <div class="bar warn"><i data-w="12.5" style="width:12.5%"></i></div>
-      </div>
-      <div class="bar-row">
-        <div class="bl"><b>No pilot cover</b><span>35 of 40 exposed when offline</span></div>
-        <div class="bar"><i data-w="87.5" style="width:87.5%"></i></div>
-      </div>
-      <div class="bar-row">
-        <div class="bl"><b>Archer mains responded</b><span>4 of 40 — more wanted</span></div>
-        <div class="bar warn"><i data-w="10" style="width:10%"></i></div>
-      </div>
-      <div class="bar-row" style="margin-bottom:0">
-        <div class="bl"><b>Rally / garrison leads + backups</b><span>18 of 35 surveyed at last full breakdown</span></div>
-        <div class="bar"><i data-w="51" style="width:51%"></i></div>
-      </div>
-    </div>
-
-    <div class="callout">
-      <h3>Pilot cover is the open gap</h3>
-      <p>Only 5 of 40 players have someone who can log in and shield, teleport or
-        fight for them while they're offline. If you can pilot for a crewmate — or
-        need a pilot yourself — say so in Discord now, not after Pass 4 opens.</p>
-    </div>
-
-    <p style="margin-top:28px">
-      <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfFDXBfpvKr8P_D7wC5TNg0tO2TgmIyiYvJ5yiH3o4gxPQvTw/viewform" target="_blank" rel="noopener">Complete the KvK readiness form</a>
-    </p>
-    <p class="footnote">Crystal tech, availability, farms and fillers — mostly dropdowns,
-      two minutes. Leadership plans the season from these answers.</p>
+    <p class="lede">40 players have responded. If you haven't, leadership is planning without you — two minutes, mostly dropdowns.</p>
+    <p style="margin-top:24px"><a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfFDXBfpvKr8P_D7wC5TNg0tO2TgmIyiYvJ5yiH3o4gxPQvTw/viewform" target="_blank" rel="noopener">Complete the KvK readiness form</a></p>
   </div>
 </section>
 
@@ -383,19 +342,21 @@ footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
   </div>
 </section>
 
-<!-- ================= CHECKLIST ================= -->
-<section id="checklist">
+<section id="actions">
   <div class="wrap reveal">
-    <p class="kicker">Player checklist</p>
-    <h2>Before the gates open</h2>
+    <p class="kicker">Do something useful</p>
+    <h2>Three taps that matter</h2>
     <div class="rule"></div>
-    <p class="lede">Five jobs between now and 15 January. Tap each one as you finish it.</p>
-    <div style="margin-top:32px">
-      <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progBar">
-        <i id="progFill"></i>
-      </div>
-      <p class="progress-label" id="progLabel">0 of 5 done</p>
-      <div id="checks"></div>
+    <div class="grid c3" style="margin-top:32px">
+      <div class="card"><h3>📅 Key dates in your calendar</h3>
+        <p>Every key date as a calendar file, in UTC, with a 1-hour alarm. No more converting in your head at 3am.</p>
+        <p><button class="btn btn-solid" id="icsBtn" type="button">Add to calendar (.ics)</button></p></div>
+      <div class="card"><h3>🕐 Next event in your time</h3>
+        <p id="localNext">Working it out…</p>
+        <p><button class="btn btn-solid" id="copyLocal" type="button">Copy for Discord</button> <span id="copyLocalMsg"></span></p></div>
+      <div class="card"><h3>🛡️ Sort your pilot</h3>
+        <p>Only 5 of 40 have pilot cover. Copy this, fill the brackets, post it in Discord.</p>
+        <p><button class="btn btn-solid" id="copyPilot" type="button">Copy pilot request</button> <span id="copyPilotMsg"></span></p></div>
     </div>
   </div>
 </section>
@@ -416,7 +377,7 @@ footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
       <p style="margin:10px auto 22px;max-width:520px">DM <strong style="color:#fff">Kraken</strong>
         in-game or on Discord to apply. Tell us your main troop type, crystal tech
         level and usual online hours.</p>
-      <a class="btn btn-solid" href="#checklist">Already in 2924? Do the checklist</a>
+      <a class="btn btn-solid" href="#actions">Already in 2924? Do the three taps</a>
     </div>
   </div>
 </section>
@@ -590,35 +551,40 @@ footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
   });
   plan();
 
-  /* ---------- Checklist (saved on device) ---------- */
-  var TASKS=[
-    {t:"Complete the KvK readiness form",s:"Crystal tech, availability, farms and fillers — leadership plans from it."},
-    {t:"Save speedups & resources",s:"Hold training and healing speedups for the Lost Kingdom. Top up RSS from farms."},
-    {t:"Plan troop training",s:"Use the planner above so queues land in the 19–20 Jan Troop Training window."},
-    {t:"Stockpile AP for Marauders",s:"Marauders run 15–16 Jan inside the Lost Kingdom. Bank AP now."},
-    {t:"Join Discord announcements",s:"Pass openings, Ruins and Altar calls go out there first. Notifications on."}
-  ];
-  var checksEl=document.getElementById("checks"),done=TASKS.map(function(){return false;});
-  try{var saved=JSON.parse(localStorage.getItem("bp2924-checklist")||"[]");done=TASKS.map(function(_,i){return !!saved[i];});}catch(e){}
-  function renderChecks(){
-    checksEl.innerHTML=TASKS.map(function(task,i){
-      return '<button type="button" class="check'+(done[i]?" done":"")+'" data-i="'+i+
-        '" aria-pressed="'+done[i]+'"><span class="box">'+(done[i]?"✓":"")+"</span>"+
-        "<span><b>"+task.t+"</b><small>"+task.s+"</small></span></button>";
-    }).join("");
-    var n=done.filter(Boolean).length;
-    document.getElementById("progFill").style.width=(n/TASKS.length*100)+"%";
-    document.getElementById("progBar").setAttribute("aria-valuenow",n);
-    document.getElementById("progLabel").textContent=
-      n===TASKS.length?"All 5 done — see you in the Lost Kingdom. ⚓":n+" of 5 done";
-    checksEl.querySelectorAll(".check").forEach(function(btn){
-      btn.addEventListener("click",function(){
-        var i=+btn.getAttribute("data-i");done[i]=!done[i];try{localStorage.setItem("bp2924-checklist",JSON.stringify(done));}catch(e){}renderChecks();
-      });
-    });
-  }
-  renderChecks();
 
+  /* ---------- Actions ---------- */
+  function nextKey(){var now=Date.now();for(var i=0;i<KEY.length;i++){if(KEY[i].ms>now)return KEY[i];}return null;}
+  var nk=nextKey(), localEl=document.getElementById("localNext");
+  if(nk&&localEl){
+    var d=new Date(nk.ms);
+    localEl.innerHTML="<strong>"+nk.title+"</strong><br>"+d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" your time<br><small>"+nk.label+" UTC</small>";
+  }
+  function copyText(t,msgId){
+    var msg=document.getElementById(msgId);
+    function ok(){if(msg)msg.textContent="Copied.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}
+  }
+  var cl=document.getElementById("copyLocal");
+  if(cl)cl.addEventListener("click",function(){
+    if(!nk)return;var d=new Date(nk.ms);
+    copyText("⚓ Next up: **"+nk.title+"** — "+nk.label+" UTC ("+d.toLocaleString(undefined,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+" my time). https://black-pearl-2924.netlify.app/","copyLocalMsg");
+  });
+  var cp=document.getElementById("copyPilot");
+  if(cp)cp.addEventListener("click",function(){
+    copyText("🛡️ **Pilot cover needed** — [in-game name], usually online [hours UTC], offline [hours UTC]. Need someone who can shield/teleport me if I'm zeroed while offline. Happy to return the favour. DM me.","copyPilotMsg");
+  });
+  var ics=document.getElementById("icsBtn");
+  if(ics)ics.addEventListener("click",function(){
+    function fmt(ms){return new Date(ms).toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";}
+    var lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Black Pearl 2924//KvK//EN"];
+    KEY.forEach(function(k,i){
+      lines.push("BEGIN:VEVENT","UID:bp2924-"+i+"@black-pearl-2924.netlify.app","DTSTAMP:"+fmt(Date.now()),"DTSTART:"+fmt(k.ms),"DTEND:"+fmt(k.ms+3600000),"SUMMARY:2924 — "+k.title,"DESCRIPTION:"+k.note+" (UTC). Check in-game Chronicle.","BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:"+k.title+" in 1 hour","END:VALARM","END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    var blob=new Blob([lines.join("\r\n")],{type:"text/calendar"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="black-pearl-2924-kvk.ics";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  });
 })();
 </script>
 </body>
