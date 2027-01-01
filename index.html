@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="The Black Pearl Fleet — Kingdom 2924 KvK preparation: timeline, readiness, training planner and recruitment.">
+<link rel="icon" href="data:,">
+<title>The Black Pearl — Kingdom 2924</title>
+<style>
+:root{
+  --abyss:#030b12; --deep:#061826; --navy:#0a2438; --panel:#0b2233; --panel2:#0e2c42;
+  --emerald:#1fd6a4; --teal:#0ea5a4; --sea:#7ef0d4; --silver:#e8f1f5; --mist:#a9c3cf;
+  --dim:#7d99a8; --crimson:#e23b4e; --line:rgba(126,240,212,.18); --line2:rgba(232,241,245,.12);
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);color:var(--silver);font-family:var(--sans);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+::selection{background:var(--teal);color:#02141c}
+a{color:var(--sea)}
+h1,h2,h3{font-family:var(--serif);line-height:1.08;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;position:relative}
+.kicker{letter-spacing:.32em;text-transform:uppercase;font-size:11px;color:var(--emerald);font-weight:700;margin:0 0 14px}
+h2{font-size:clamp(30px,6vw,46px);letter-spacing:.01em}
+.lede{color:var(--mist);font-size:17px;max-width:680px;margin:16px 0 0}
+.rule{width:72px;height:3px;background:linear-gradient(90deg,var(--emerald),transparent);margin:22px 0 0;border-radius:2px}
+
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(3,11,18,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:2px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+nav .wrap::-webkit-scrollbar{display:none}
+.brand{font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:14px;white-space:nowrap;margin-right:14px;color:var(--silver)}
+.brand span{color:var(--emerald)}
+nav a.nl{color:var(--mist);text-decoration:none;font-size:13.5px;font-weight:600;padding:9px 9px;border-radius:999px;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center}
+nav a.nl:hover,nav a.nl:focus{color:#02141c;background:var(--emerald)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background:linear-gradient(180deg,#02070d 0%,#04121f 34%,#07293c 62%,#0a3a4a 82%,#06222f 100%)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;z-index:3;padding:120px 0 0;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 44px rgba(0,0,0,.75)}
+.hero .fleet{letter-spacing:.5em;text-transform:uppercase;font-size:12px;color:var(--sea);font-weight:700;margin:0 0 18px;text-indent:.5em}
+.hero h1{font-size:clamp(44px,9.5vw,88px);text-transform:uppercase;letter-spacing:.04em;
+  text-shadow:0 6px 40px rgba(0,0,0,.8),0 0 90px rgba(31,214,164,.25)}
+.hero h1 .pearl{background:linear-gradient(180deg,#fff 20%,#bfe9dd 55%,#5fbfa8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .kingdom{font-family:var(--serif);font-size:clamp(17px,3.6vw,24px);letter-spacing:.42em;text-indent:.42em;
+  text-transform:uppercase;color:var(--mist);margin:16px 0 0}
+.hero .kingdom b{color:var(--emerald);font-weight:700}
+.hero p.sub{max-width:620px;margin:24px auto 0;color:#e6f2f6;font-size:17px;padding:14px 20px;background:rgba(3,14,22,.55);border-radius:16px;backdrop-filter:blur(4px)}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:32px 0 0;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:13px 26px;
+  border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;
+  font-family:var(--sans);transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:linear-gradient(180deg,var(--emerald),var(--teal));color:#02141c;box-shadow:0 10px 34px rgba(31,214,164,.35)}
+.btn-ghost{background:rgba(6,24,38,.55);color:var(--silver);border-color:rgba(126,240,212,.45)}
+.btn-ghost:hover{border-color:var(--emerald);color:var(--sea)}
+.countdown{position:relative;z-index:3;margin:44px auto 0;max-width:680px;width:calc(100% - 40px);
+  background:rgba(3,14,22,.72);border:1px solid var(--line);border-radius:18px;padding:20px 18px 16px;
+  backdrop-filter:blur(10px);text-align:center}
+.countdown .cd-label{letter-spacing:.28em;text-transform:uppercase;font-size:11px;color:var(--dim);font-weight:700}
+.countdown .cd-event{font-family:var(--serif);font-size:clamp(19px,4.4vw,26px);margin:6px 0 2px}
+.countdown .cd-when{color:var(--mist);font-size:14px}
+.cd-grid{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.cd-cell{min-width:70px;background:rgba(126,240,212,.07);border:1px solid var(--line2);border-radius:12px;padding:10px 6px}
+.cd-cell b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1;color:#fff}
+.cd-cell span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+.waves{position:relative;z-index:2;margin-top:36px;line-height:0}
+.waves svg{width:100%;height:64px;display:block}
+.wave-move{animation:drift 9s linear infinite}
+.wave-move2{animation:drift 14s linear infinite reverse}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-600px)}}
+.mistband{animation:mist 11s ease-in-out infinite alternate}
+@keyframes mist{from{transform:translateX(-26px);opacity:.5}to{transform:translateX(26px);opacity:.9}}
+.ship-bob{animation:bob 7s ease-in-out infinite;transform-origin:600px 430px}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-9px) rotate(.6deg)}}
+.tentacle{animation:sway 8s ease-in-out infinite;transform-origin:bottom center}
+.tentacle.t2{animation-duration:10s;animation-delay:-3s}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.4deg)}}
+.star{animation:twinkle 3.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+
+/* ---------- GENERIC PANELS ---------- */
+.grid{display:grid;gap:16px}.grid>*{min-width:0}
+@media(min-width:760px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:18px;padding:24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--mist);margin:0;font-size:15px}
+.card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--emerald);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.alt{background:linear-gradient(180deg,var(--abyss),var(--deep) 18%,var(--deep) 82%,var(--abyss))}
+.reveal{opacity:1}
+
+/* ---------- TIMELINE ---------- */
+.tl{position:relative;margin:40px 0 0;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--emerald),rgba(14,165,164,.15))}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:20px;height:20px;border-radius:50%;
+  background:var(--deep);border:3px solid var(--teal)}
+.tl-item.major::before{border-color:var(--emerald);background:var(--emerald);box-shadow:0 0 18px rgba(31,214,164,.7)}
+.tl-item.final::before{border-color:var(--crimson);background:var(--crimson);box-shadow:0 0 18px rgba(226,59,78,.6)}
+.tl-date{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--emerald)}
+.tl-item.final .tl-date{color:#ff8b99}
+.tl-title{font-family:var(--serif);font-size:21px;margin:2px 0 2px}
+.tl-note{color:var(--dim);font-size:14px;margin:0}
+.tl-item.past{opacity:.42}
+.subhead{font-family:var(--serif);font-size:24px;margin:52px 0 6px}
+.subnote{color:var(--dim);font-size:14px;margin:0 0 18px}
+.rows{border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+.row{display:flex;gap:16px;align-items:baseline;padding:14px 18px;background:rgba(11,34,51,.55)}
+.row:nth-child(even){background:rgba(14,44,66,.55)}
+.row .d{flex:0 0 132px;font-weight:700;color:var(--sea);font-size:14px;font-variant-numeric:tabular-nums}
+.row .t{flex:1;font-size:15px}
+.row .t small{display:block;color:var(--dim);font-size:13px}
+@media(max-width:560px){.row{flex-direction:column;gap:2px}.row .d{flex:none}}
+.nextbox{display:grid;gap:16px;margin-top:20px}
+@media(min-width:760px){.nextbox{grid-template-columns:1fr 1fr}}
+.nextbox .big{font-family:var(--serif);font-size:26px;color:#fff;margin:4px 0 2px}
+.nextbox .in{color:var(--emerald);font-weight:700;font-size:14px}
+.nextbox ul{margin:14px 0 0;padding:0;list-style:none;color:var(--mist);font-size:14px}
+.nextbox li{padding:5px 0;border-top:1px dashed var(--line2);display:flex;justify-content:space-between;gap:12px}
+.disclaimer{margin-top:28px;border:1px solid rgba(226,59,78,.35);background:rgba(226,59,78,.07);
+  border-radius:14px;padding:16px 18px;color:#f3cdd2;font-size:14px}
+
+/* ---------- READINESS ---------- */
+.stat{text-align:center;padding:28px 16px}
+.stat b{display:block;font-family:var(--serif);font-size:52px;line-height:1;color:#fff}
+.stat b em{font-style:normal;color:var(--emerald)}
+.stat span{display:block;margin-top:8px;color:var(--mist);font-size:14px}
+.bars{margin-top:16px}
+.bar-row{margin:0 0 18px}
+.bar-row .bl{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:7px}
+.bar-row .bl b{color:#fff}
+.bar-row .bl span{color:var(--dim);text-align:right}
+.bar{height:12px;border-radius:999px;background:rgba(232,241,245,.09);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--emerald));
+  transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.bar.warn i{background:linear-gradient(90deg,#8c1d2c,var(--crimson))}
+.callout{border:1px solid rgba(226,59,78,.4);background:linear-gradient(180deg,rgba(226,59,78,.12),rgba(226,59,78,.04));
+  border-radius:18px;padding:24px;margin-top:16px}
+.callout h3{color:#ffb3bc}
+.callout p{color:#eccdd1}
+
+/* ---------- TRAINING ---------- */
+.controls{display:grid;gap:16px}.controls>*{min-width:0}
+@media(min-width:760px){.controls{grid-template-columns:1fr 1fr 1fr}}
+label.f{display:block;min-width:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mist)}
+label.f input:not([type=checkbox]){margin-top:8px;width:100%;min-width:0;min-height:52px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--abyss);color:#fff;font-size:18px;padding:10px 14px;font-family:var(--sans)}
+label.f input:not([type=checkbox]):focus{outline:2px solid var(--emerald);outline-offset:1px}
+.toggle{display:flex;align-items:center;gap:14px;min-height:52px;margin-top:8px;background:var(--abyss);
+  border:1px solid var(--line2);border-radius:12px;padding:8px 14px;cursor:pointer;text-transform:none;letter-spacing:0}
+.toggle input{width:26px;height:26px;accent-color:var(--emerald);flex:0 0 auto}
+.toggle span{font-size:15px;color:var(--silver);font-weight:600;min-width:0;overflow-wrap:break-word}
+.train-out{margin-top:20px}
+.pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.pill.ok{background:rgba(31,214,164,.16);color:var(--sea);border:1px solid rgba(31,214,164,.5)}
+.pill.late{background:rgba(226,59,78,.16);color:#ff9aa6;border:1px solid rgba(226,59,78,.55)}
+.row .start{flex:0 0 auto;text-align:right}
+.row .start b{display:block;color:#fff;font-size:15px}
+.row .start small{color:var(--dim)}
+@media(max-width:560px){.row .start{text-align:left}}
+.footnote{color:var(--dim);font-size:13px;margin-top:14px}
+
+/* ---------- CHECKLIST ---------- */
+.progress{height:14px;border-radius:999px;background:rgba(232,241,245,.09);overflow:hidden;margin:8px 0 6px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--emerald));transition:width .5s ease}
+.progress-label{color:var(--mist);font-size:14px;margin:0 0 20px}
+.check{display:flex;gap:16px;align-items:flex-start;width:100%;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);
+  border-radius:16px;padding:20px;margin:0 0 12px;color:var(--silver);font-family:var(--sans)}
+.check .box{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:2px solid var(--teal);
+  display:grid;place-items:center;font-size:18px;color:#02141c;background:transparent;transition:background .2s}
+.check.done .box{background:var(--emerald);border-color:var(--emerald)}
+.check b{display:block;font-size:17px}
+.check small{color:var(--mist);font-size:14px}
+.check.done b{color:var(--dim);text-decoration:line-through}
+
+/* ---------- DISCORD / JOIN ---------- */
+pre.discord{white-space:pre-wrap;word-break:break-word;background:#0b1017;border:1px solid var(--line2);
+  border-radius:16px;padding:20px;font-size:14px;line-height:1.6;color:#dbe7ee;margin:20px 0;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:420px;overflow:auto}
+.copied{color:var(--emerald);font-weight:700;font-size:14px;margin-left:12px}
+.recruit{display:grid;gap:16px}
+@media(min-width:760px){.recruit{grid-template-columns:repeat(2,1fr)}}
+.recruit .card{border-left:3px solid var(--emerald)}
+footer{border-top:1px solid var(--line);padding:56px 0 64px;text-align:center;background:var(--deep)}
+footer .motto{font-family:var(--serif);font-size:clamp(20px,5vw,30px);letter-spacing:.18em;text-transform:uppercase}
+footer .motto span{color:var(--emerald)}
+footer p{color:var(--dim);font-size:13px;max-width:640px;margin:18px auto 0}
+@media(max-width:560px){
+  .hero .fleet{letter-spacing:.3em;text-indent:.3em}
+  .hero .kingdom{letter-spacing:.2em;text-indent:.2em;font-size:15px}
+  .brand{width:100%;margin:2px 0 2px}
+  .cd-cell{min-width:62px}
+  .hero-art{opacity:.6}
+  .toggle{height:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="wrap">
+    <span class="brand">THE BLACK <span>PEARL</span></span>
+    <a class="nl" href="#overview">Overview</a>
+    <a class="nl" href="#timeline">Timeline</a>
+    <a class="nl" href="#readiness">Readiness</a>
+    <a class="nl" href="#training">Training</a>
+    <a class="nl" href="#checklist">Checklist</a>
+    <a class="nl" href="#join">Join Us</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-art" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#dff5ec"/>
+        <stop offset="78%" stop-color="#a8d8c8"/><stop offset="100%" stop-color="#a8d8c8" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#1fd6a4" stop-opacity=".34"/><stop offset="100%" stop-color="#1fd6a4" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="sail" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#16222e"/><stop offset="60%" stop-color="#05090f"/><stop offset="100%" stop-color="#000"/>
+      </linearGradient>
+      <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b2a38"/><stop offset="100%" stop-color="#02060a"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0d4256"/><stop offset="100%" stop-color="#03141f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- stars -->
+    <g fill="#cfeee2">
+      <circle class="star" cx="90" cy="70" r="2"/><circle class="star" cx="210" cy="130" r="1.6" style="animation-delay:-1s"/>
+      <circle class="star" cx="340" cy="60" r="2.2" style="animation-delay:-2s"/><circle class="star" cx="480" cy="110" r="1.5"/>
+      <circle class="star" cx="700" cy="55" r="2" style="animation-delay:-.6s"/><circle class="star" cx="1050" cy="90" r="1.8" style="animation-delay:-1.6s"/>
+      <circle class="star" cx="1140" cy="180" r="1.5"/><circle class="star" cx="60" cy="210" r="1.6" style="animation-delay:-2.6s"/>
+      <circle class="star" cx="980" cy="40" r="1.4"/><circle class="star" cx="560" cy="40" r="1.6" style="animation-delay:-1.2s"/>
+    </g>
+    <!-- moon + glow -->
+    <circle cx="1035" cy="118" r="150" fill="url(#glow)"/>
+    <circle cx="1035" cy="118" r="64" fill="url(#moon)"/>
+    <circle cx="1014" cy="100" r="10" fill="#bcd9cc" opacity=".55"/>
+    <circle cx="1056" cy="140" r="7" fill="#bcd9cc" opacity=".45"/>
+    <circle cx="1046" cy="88" r="5" fill="#bcd9cc" opacity=".4"/>
+
+    <!-- distant headlands -->
+    <path d="M0 560 L150 470 L300 540 L420 500 L520 560 L520 760 L0 760 Z" fill="#04101b" opacity=".85"/>
+    <path d="M1200 540 L1060 455 L930 530 L820 495 L740 555 L740 760 L1200 760 Z" fill="#04101b" opacity=".85"/>
+
+    <!-- sea -->
+    <rect x="0" y="585" width="1200" height="175" fill="url(#sea)"/>
+    <g stroke="#7ef0d4" stroke-width="2" opacity=".35" stroke-linecap="round">
+      <path d="M120 640 h90 M300 672 h130 M760 645 h110 M950 680 h140 M520 700 h90 M180 715 h120"/>
+    </g>
+    <ellipse cx="905" cy="640" rx="120" ry="10" fill="#dff5ec" opacity=".16"/>
+    <ellipse cx="905" cy="676" rx="80" ry="7" fill="#dff5ec" opacity=".12"/>
+
+    <!-- galleon -->
+    <g class="ship-bob">
+      <!-- rigging -->
+      <g stroke="#5d7d8c" stroke-width="1.6" opacity=".7">
+        <path d="M600 150 L452 520 M600 150 L748 520 M600 250 L470 520 M600 250 L730 520"/>
+        <path d="M452 300 L368 520 M748 300 L832 520"/>
+      </g>
+      <!-- masts -->
+      <g stroke="#0a141e" stroke-width="9" stroke-linecap="round">
+        <path d="M600 140 L600 540"/><path d="M452 285 L452 540"/><path d="M748 285 L748 540"/>
+      </g>
+      <!-- black sails: main -->
+      <path d="M600 168 Q688 196 684 268 Q640 244 600 246 Q560 244 516 268 Q512 196 600 168 Z" fill="url(#sail)"/>
+      <path d="M600 262 Q706 296 700 392 Q648 362 600 364 Q552 362 500 392 Q494 296 600 262 Z" fill="url(#sail)"/>
+      <path d="M600 380 Q692 410 688 492 Q644 466 600 468 Q556 466 512 492 Q508 410 600 380 Z" fill="url(#sail)"/>
+      <!-- fore + mizzen sails -->
+      <path d="M452 308 Q522 332 518 398 Q484 378 452 379 Q420 378 386 398 Q382 332 452 308 Z" fill="url(#sail)"/>
+      <path d="M452 396 Q516 420 512 486 Q480 466 452 467 Q424 466 392 486 Q388 420 452 396 Z" fill="url(#sail)"/>
+      <path d="M748 308 Q818 332 814 398 Q780 378 748 379 Q716 378 682 398 Q678 332 748 308 Z" fill="url(#sail)"/>
+      <path d="M748 396 Q812 420 808 486 Q776 466 748 467 Q720 466 688 486 Q684 420 748 396 Z" fill="url(#sail)"/>
+      <!-- yards -->
+      <g stroke="#0a141e" stroke-width="6" stroke-linecap="round">
+        <path d="M512 182 L688 182 M496 282 L704 282 M508 398 L692 398"/>
+        <path d="M384 322 L520 322 M390 412 L514 412 M680 322 L816 322 M686 412 L810 412"/>
+      </g>
+      <!-- pearl emblem on main sail -->
+      <circle cx="600" cy="322" r="30" fill="none" stroke="#1fd6a4" stroke-width="3" opacity=".9"/>
+      <circle cx="600" cy="322" r="13" fill="#eafff6"/>
+      <circle cx="595" cy="317" r="4" fill="#ffffff"/>
+      <!-- flag -->
+      <path d="M600 140 Q640 128 676 142 Q640 156 600 158 Z" fill="#e23b4e"/>
+      <!-- hull -->
+      <path d="M368 528 L832 528 L778 618 Q600 652 422 618 Z" fill="url(#hull)"/>
+      <path d="M368 528 L832 528 L824 550 L376 550 Z" fill="#12303f"/>
+      <g fill="#ffd98a">
+        <circle cx="470" cy="578" r="6"/><circle cx="530" cy="586" r="6"/><circle cx="600" cy="590" r="6"/>
+        <circle cx="670" cy="586" r="6"/><circle cx="730" cy="578" r="6"/>
+      </g>
+      <path d="M832 528 L902 486 L838 556 Z" fill="#0a1a26"/>
+      <path d="M368 528 L330 478 L376 556 Z" fill="#0a1a26"/>
+    </g>
+
+    <!-- kraken tentacles -->
+    <g class="tentacle" fill="none" stroke="#07332f" stroke-width="34" stroke-linecap="round">
+      <path d="M150 760 Q120 640 190 580 Q245 535 225 470"/>
+    </g>
+    <g fill="none" stroke="#0e5a4e" stroke-width="12" stroke-linecap="round" opacity=".8">
+      <path d="M150 760 Q120 640 190 580 Q245 535 225 470"/>
+    </g>
+    <g class="tentacle t2" fill="none" stroke="#07332f" stroke-width="30" stroke-linecap="round">
+      <path d="M1055 760 Q1090 650 1022 592 Q968 548 990 486"/>
+    </g>
+    <g fill="none" stroke="#0e5a4e" stroke-width="10" stroke-linecap="round" opacity=".8">
+      <path d="M1055 760 Q1090 650 1022 592 Q968 548 990 486"/>
+    </g>
+    <g fill="#7ef0d4" opacity=".75">
+      <circle cx="205" cy="545" r="6"/><circle cx="228" cy="505" r="5"/><circle cx="180" cy="600" r="6"/>
+      <circle cx="1005" cy="555" r="6"/><circle cx="988" cy="518" r="5"/><circle cx="1035" cy="612" r="6"/>
+    </g>
+
+    <!-- mist -->
+    <g class="mistband" fill="#cfeee2">
+      <ellipse cx="300" cy="600" rx="330" ry="26" opacity=".10"/>
+      <ellipse cx="900" cy="628" rx="360" ry="30" opacity=".09"/>
+      <ellipse cx="600" cy="575" rx="420" ry="20" opacity=".07"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner wrap">
+    <p class="fleet">The Black Pearl Fleet</p>
+    <h1>The <span class="pearl">Black Pearl</span></h1>
+    <p class="kingdom">Kingdom <b>2924</b> · KvK Preparation</p>
+    <p class="sub">One kingdom, one fleet, one victory. The full March of the Legions
+      campaign plan — dates, readiness, training and recruitment — in one place,
+      so nothing important gets buried in chat scroll.</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#timeline">View the campaign timeline</a>
+      <a class="btn btn-ghost" href="#join">Sail with us</a>
+    </div>
+  </div>
+
+  <div class="countdown" aria-live="polite">
+    <div class="cd-label">Next key date</div>
+    <div class="cd-event" id="cdEvent">—</div>
+    <div class="cd-when" id="cdWhen">—</div>
+    <div class="cd-grid">
+      <div class="cd-cell"><b id="cdD">0</b><span>Days</span></div>
+      <div class="cd-cell"><b id="cdH">0</b><span>Hours</span></div>
+      <div class="cd-cell"><b id="cdM">0</b><span>Mins</span></div>
+      <div class="cd-cell"><b id="cdS">0</b><span>Secs</span></div>
+    </div>
+  </div>
+
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 1200 64" preserveAspectRatio="none">
+      <g class="wave-move" fill="rgba(14,165,164,.28)">
+        <path d="M0 34 Q150 8 300 34 T600 34 T900 34 T1200 34 T1500 34 T1800 34 L1800 64 L0 64 Z"/>
+      </g>
+      <g class="wave-move2" fill="#030b12">
+        <path d="M0 46 Q150 24 300 46 T600 46 T900 46 T1200 46 T1500 46 T1800 46 L1800 64 L0 64 Z"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="wrap reveal">
+    <p class="kicker">Overview</p>
+    <h2>The campaign at a glance</h2>
+    <div class="rule"></div>
+    <p class="lede">Kingdom 2924 registers for KvK on <strong>Monday 4 January 2027</strong>.
+      The Lost Kingdom opens <strong>Friday 15 January</strong> and the season runs
+      <strong>51 days</strong>, ending <strong>Saturday 6 March</strong>. All times on this
+      page are UTC — check the in-game Chronicle to confirm.</p>
+    <div class="grid c3" style="margin-top:36px">
+      <div class="card">
+        <span class="tag">Phase 1 · 15–20 Jan</span>
+        <h3>Pre-KvK in the Lost Kingdom</h3>
+        <p>Marauders, Encampments, then Troop Training — all inside the Lost Kingdom.
+          Stockpile AP, clear your queues, and be ready to teleport in on day one.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Phase 2 · 21 Jan – 11 Feb</span>
+        <h3>Passes &amp; Altars</h3>
+        <p>First Ancient Ruins 21 January, Pass 4 on 22 January, then a pass a week
+          until King's Land opens 11 February. Ruins every 40 hours, Altars of
+          Darkness every 86 hours — the timers below track both.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Phase 3 · 14 Feb – 6 Mar</span>
+        <h3>Ziggurat &amp; endgame</h3>
+        <p>Ziggurat capture Sunday 14 February 15:00 UTC. Everything before it is
+          positioning — crystal tech, troop counts and pilot cover decide who holds it.</p>
+      </div>
+    </div>
+    <div class="grid c2" style="margin-top:16px">
+      <div class="card">
+        <h3>Where this page fits</h3>
+        <p>Discord stays home base for chat, alerts and war coordination. This page is
+          the permanent chart on the wall: the timeline, readiness numbers, training
+          planner and recruitment pitch that anyone can open from one link — including
+          recruits who aren't in the Discord yet.</p>
+      </div>
+      <div class="card">
+        <h3>What we need most</h3>
+        <p>Pilot cover is the fleet's open gap — only 5 of 40 surveyed players have a
+          pilot. Archer mains, garrison and rally leads are also in demand.
+          See <a href="#readiness">Readiness</a> and <a href="#join">Join Us</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIMELINE ================= -->
+<section id="timeline" class="alt">
+  <div class="wrap reveal">
+    <p class="kicker">Timeline</p>
+    <h2>March of the Legions — key dates</h2>
+    <div class="rule"></div>
+    <p class="lede">Registration 4 January 2027. Every date below is UTC.</p>
+
+    <div class="tl" id="keyTl"></div>
+
+    <h3 class="subhead">Pre-KvK inside the Lost Kingdom</h3>
+    <p class="subnote">15–20 January — the warm-up happens inside the Lost Kingdom this season.</p>
+    <div class="rows">
+      <div class="row"><span class="d">15–16 Jan</span><span class="t">Marauders<small>Stockpile AP before the gates open</small></span></div>
+      <div class="row"><span class="d">17–18 Jan</span><span class="t">Encampments<small>Forts &amp; Barbarians</small></span></div>
+      <div class="row"><span class="d">19–20 Jan</span><span class="t">Troop Training<small>Time your queues to finish here — see the planner below</small></span></div>
+    </div>
+
+    <h3 class="subhead">Opening week objectives</h3>
+    <p class="subnote">First captures and unlocks after the Lost Kingdom opens.</p>
+    <div class="rows">
+      <div class="row"><span class="d">15 Jan · 15:00</span><span class="t">Crusader Camp capture</span></div>
+      <div class="row"><span class="d">17 Jan · 03:00</span><span class="t">Knot of Serpentine Fate artifact</span></div>
+      <div class="row"><span class="d">17 Jan · 15:00</span><span class="t">Ruined Crusader Fortress</span></div>
+      <div class="row"><span class="d">19 Jan · 03:00</span><span class="t">Intermediate strategies unlock</span></div>
+      <div class="row"><span class="d">19 Jan · 15:00</span><span class="t">Level 1 Small Civitas</span></div>
+      <div class="row"><span class="d">22 Jan · 15:00</span><span class="t">Level 2 Small Civitas</span></div>
+    </div>
+
+    <h3 class="subhead">Season unlocks</h3>
+    <p class="subnote">Coalition slots, strategies and structure captures through the season.</p>
+    <div class="rows">
+      <div class="row"><span class="d">24 Jan · 03:00</span><span class="t">Coalition +1 alliance slot</span></div>
+      <div class="row"><span class="d">27 Jan · 03:00</span><span class="t">Advanced strategies unlock</span></div>
+      <div class="row"><span class="d">27 Jan · 15:00</span><span class="t">Sanctuary capture</span></div>
+      <div class="row"><span class="d">30 Jan · 15:00</span><span class="t">Circle capture</span></div>
+      <div class="row"><span class="d">3 Feb · 03:00</span><span class="t">Ultimate strategies unlock</span></div>
+      <div class="row"><span class="d">5 Feb · 15:00</span><span class="t">Level 3 Large Civitas</span></div>
+      <div class="row"><span class="d">7 Feb · 03:00</span><span class="t">Coalition +1 alliance slot</span></div>
+      <div class="row"><span class="d">9 Feb · 15:00</span><span class="t">Level 4 Large Civitas</span></div>
+    </div>
+
+    <h3 class="subhead">Karuak</h3>
+    <p class="subnote">All at 03:00 UTC.</p>
+    <div class="rows">
+      <div class="row"><span class="d">15 Jan</span><span class="t">Karuak — Easy</span></div>
+      <div class="row"><span class="d">30 Jan</span><span class="t">Karuak — Normal</span></div>
+      <div class="row"><span class="d">11 Feb</span><span class="t">Karuak — Hard</span></div>
+      <div class="row"><span class="d">18 Feb</span><span class="t">Karuak — Nightmare</span></div>
+    </div>
+
+    <h3 class="subhead">Ruins &amp; Altars — next spawns</h3>
+    <p class="subnote">Ancient Ruins repeat every 40 hours from 21 Jan 15:00 UTC.
+      Altars of Darkness repeat every 86 hours from 3 Feb 15:00 UTC.
+      Computed live from your clock.</p>
+    <div class="nextbox">
+      <div class="card">
+        <span class="tag">Ancient Ruins · every 40h</span>
+        <div class="big" id="ruinsNext">—</div>
+        <div class="in" id="ruinsIn">—</div>
+        <ul id="ruinsList"></ul>
+      </div>
+      <div class="card">
+        <span class="tag">Altar of Darkness · every 86h</span>
+        <div class="big" id="altarNext">—</div>
+        <div class="in" id="altarIn">—</div>
+        <ul id="altarList"></ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">Dates are estimated from the provisional March of the Legions
+      calendar and subject to official in-game confirmation. Check the in-game Chronicle.</div>
+  </div>
+</section>
+
+<!-- ================= READINESS ================= -->
+<section id="readiness">
+  <div class="wrap reveal">
+    <p class="kicker">Readiness</p>
+    <h2>Where the fleet stands</h2>
+    <div class="rule"></div>
+    <p class="lede">Snapshot from the KvK readiness survey, <strong>1 January 2027 —
+      40 responses</strong>. If you haven't filled it in, you're not counted.</p>
+
+    <div class="grid c4" style="margin-top:36px">
+      <div class="card stat"><b><em data-count="40">40</em></b><span>survey responses<br>(1 Jan 2027)</span></div>
+      <div class="card stat"><b data-count="9">9</b><span>rally / garrison leads<br>+ 9 backups</span></div>
+      <div class="card stat"><b><em data-count="79">79</em>+</b><span>farm accounts<br>feeding the fleet</span></div>
+      <div class="card stat"><b><em data-count="27">27</em>+</b><span>filler accounts<br>for flags &amp; garrisons</span></div>
+    </div>
+
+    <div class="card bars" style="margin-top:16px">
+      <h3 style="margin-bottom:20px">Coverage gaps</h3>
+      <div class="bar-row">
+        <div class="bl"><b>Pilot cover</b><span>5 of 40 have a pilot</span></div>
+        <div class="bar warn"><i data-w="12.5" style="width:12.5%"></i></div>
+      </div>
+      <div class="bar-row">
+        <div class="bl"><b>No pilot cover</b><span>35 of 40 exposed when offline</span></div>
+        <div class="bar"><i data-w="87.5" style="width:87.5%"></i></div>
+      </div>
+      <div class="bar-row">
+        <div class="bl"><b>Archer mains responded</b><span>4 of 40 — more wanted</span></div>
+        <div class="bar warn"><i data-w="10" style="width:10%"></i></div>
+      </div>
+      <div class="bar-row" style="margin-bottom:0">
+        <div class="bl"><b>Rally / garrison leads + backups</b><span>18 of 35 surveyed at last full breakdown</span></div>
+        <div class="bar"><i data-w="51" style="width:51%"></i></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h3>Pilot cover is the open gap</h3>
+      <p>Only 5 of 40 players have someone who can log in and shield, teleport or
+        fight for them while they're offline. If you can pilot for a crewmate — or
+        need a pilot yourself — say so in Discord now, not after Pass 4 opens.</p>
+    </div>
+
+    <p style="margin-top:28px">
+      <a class="btn btn-solid" href="https://docs.google.com/forms/d/e/1FAIpQLSfFDXBfpvKr8P_D7wC5TNg0tO2TgmIyiYvJ5yiH3o4gxPQvTw/viewform" target="_blank" rel="noopener">Complete the KvK readiness form</a>
+    </p>
+    <p class="footnote">Crystal tech, availability, farms and fillers — mostly dropdowns,
+      two minutes. Leadership plans the season from these answers.</p>
+  </div>
+</section>
+
+<!-- ================= TRAINING ================= -->
+<section id="training" class="alt">
+  <div class="wrap reveal">
+    <p class="kicker">Training planner</p>
+    <h2>When to start your queues</h2>
+    <div class="rule"></div>
+    <p class="lede">Work backwards from the day you want troops ready. Default target:
+      <strong>19 January 2027</strong>, the Troop Training window. Enter your training
+      speed bonus and the planner gives you start dates.</p>
+
+    <div class="card" style="margin-top:36px">
+      <div class="controls">
+        <label class="f">Training speed bonus %
+          <input id="speed" type="number" inputmode="decimal" min="0" max="1000" step="1" value="100">
+        </label>
+        <label class="f">Ready by
+          <input id="readyBy" type="date" value="2027-01-19">
+        </label>
+        <label class="f">Kingdom expansions
+          <span class="toggle">
+            <input id="expansions" type="checkbox" checked>
+            <span>Include 30% kingdom expansions</span>
+          </span>
+        </label>
+      </div>
+      <div class="rows train-out" id="trainOut"></div>
+      <p class="footnote">Estimates only — base durations at 0% bonus with expansions:
+        50k T5 ≈ 37 days, 20k T5 ≈ 15 days, 50k T4 ≈ 26 days, 20k T4 ≈ 10 days.
+        Your rune, title and kingdom buffs shift these numbers, so leave a buffer
+        and don't cut it to the hour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHECKLIST ================= -->
+<section id="checklist">
+  <div class="wrap reveal">
+    <p class="kicker">Player checklist</p>
+    <h2>Before the gates open</h2>
+    <div class="rule"></div>
+    <p class="lede">Five jobs between now and 15 January. Tap each one as you finish it.</p>
+    <div style="margin-top:32px">
+      <div class="progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progBar">
+        <i id="progFill"></i>
+      </div>
+      <p class="progress-label" id="progLabel">0 of 5 done</p>
+      <div id="checks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DISCORD SUMMARY ================= -->
+<section id="discord" class="alt">
+  <div class="wrap reveal">
+    <p class="kicker">Share it</p>
+    <h2>Discord-ready summary</h2>
+    <div class="rule"></div>
+    <p class="lede">The corrected key dates, formatted for Discord. Copy and paste
+      straight into announcements.</p>
+    <pre class="discord" id="discordText"></pre>
+    <button class="btn btn-solid" id="copyBtn" type="button">Copy for Discord</button>
+    <span class="copied" id="copyMsg" role="status"></span>
+  </div>
+</section>
+
+<!-- ================= JOIN ================= -->
+<section id="join">
+  <div class="wrap reveal">
+    <p class="kicker">Join us</p>
+    <h2>Sail with the Black Pearl</h2>
+    <div class="rule"></div>
+    <p class="lede">Kingdom 2924 is recruiting for the season. We're a fighting kingdom
+      with an organised KvK plan, a deep farm network and leadership that actually
+      reads the survey. We're especially looking for:</p>
+    <div class="recruit" style="margin-top:36px">
+      <div class="card"><h3>Strong field fighters</h3>
+        <p>Open-field mains who show up for pass openings and stay for the grind.</p></div>
+      <div class="card"><h3>Archer mains</h3>
+        <p>Only 4 archer mains in the current survey. Bring your archers and you'll
+          be wanted in every rally.</p></div>
+      <div class="card"><h3>Garrison &amp; rally leads</h3>
+        <p>Experienced leads — and backups willing to learn — for structures,
+          Ruins and Altars around the clock.</p></div>
+      <div class="card"><h3>Pilot cover</h3>
+        <p>Trusted pilots who can shield and move accounts across time zones.
+          This is the fleet's biggest gap.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px;text-align:center;padding:36px 24px">
+      <h3 style="font-size:26px">Ready to come aboard?</h3>
+      <p style="margin:10px auto 22px;max-width:520px">DM <strong style="color:#fff">Kraken</strong>
+        in-game or on Discord to apply. Tell us your main troop type, crystal tech
+        level and usual online hours.</p>
+      <a class="btn btn-solid" href="#checklist">Already in 2924? Do the checklist</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="motto">One Kingdom. <span>One Fleet.</span> One Victory.</div>
+    <p>The Black Pearl Fleet — Kingdom 2924. Snapshot 1 January 2027.
+      Dates are estimated from the provisional March of the Legions calendar and
+      subject to official in-game confirmation. Check the in-game Chronicle.
+      All times UTC.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DAY=86400000, HOUR=3600000;
+
+  /* ---------- Key dates (UTC) ---------- */
+  var KEY=[
+    {t:"2027-01-04T00:00:00Z",label:"Mon 4 Jan",title:"KvK registration",note:"Kingdom 2924 registers for the season",major:true},
+    {t:"2027-01-13T00:00:00Z",label:"Wed 13 Jan · 00:00",title:"Matchmaking reveal",note:"Opponents and camp assignments revealed"},
+    {t:"2027-01-15T00:00:00Z",label:"Fri 15 Jan · 00:00",title:"Lost Kingdom opens",note:"Pre-KvK begins inside the Lost Kingdom — Marauders first",major:true},
+    {t:"2027-01-21T15:00:00Z",label:"Thu 21 Jan · 15:00",title:"First Ancient Ruins",note:"Then every 40 hours"},
+    {t:"2027-01-22T15:00:00Z",label:"Fri 22 Jan · 15:00",title:"Pass 4 — Zone 5",note:"First pass fight of the season",major:true},
+    {t:"2027-01-22T18:00:00Z",label:"Fri 22 Jan · 18:00",title:"Pass 5 — Zone 6 unseals",note:"Three hours after Pass 4"},
+    {t:"2027-01-29T15:00:00Z",label:"Fri 29 Jan · 15:00",title:"Pass 6 — Zone 7",note:""},
+    {t:"2027-02-01T15:00:00Z",label:"Mon 1 Feb · 15:00",title:"Pass 7 — Altars",note:""},
+    {t:"2027-02-03T15:00:00Z",label:"Wed 3 Feb · 15:00",title:"First Altar of Darkness",note:"Then every 86 hours"},
+    {t:"2027-02-11T15:00:00Z",label:"Thu 11 Feb · 15:00",title:"Pass 8 — King's Land opens",note:"The centre of the map opens",major:true},
+    {t:"2027-02-14T09:00:00Z",label:"Sun 14 Feb · 09:00",title:"Altar of Darkness",note:"Morning altar before the Ziggurat"},
+    {t:"2027-02-14T15:00:00Z",label:"Sun 14 Feb · 15:00",title:"Ziggurat capture",note:"The fight the whole season builds to",major:true},
+    {t:"2027-02-18T15:00:00Z",label:"Thu 18 Feb · 15:00",title:"Pass 8 unseals",note:""},
+    {t:"2027-03-06T00:00:00Z",label:"Sat 6 Mar",title:"Lost Kingdom ends",note:"51 days in the Lost Kingdom",final:true}
+  ];
+  KEY.forEach(function(k){k.ms=Date.parse(k.t);});
+
+  /* Timeline render */
+  var tl=document.getElementById("keyTl"), now0=Date.now();
+  tl.innerHTML=KEY.map(function(k){
+    var cls="tl-item"+(k.major?" major":"")+(k.final?" final":"")+(k.ms<now0?" past":"");
+    return '<div class="'+cls+'"><div class="tl-date">'+k.label+' UTC</div>'+
+      '<div class="tl-title">'+k.title+'</div>'+
+      (k.note?'<p class="tl-note">'+k.note+'</p>':"")+"</div>";
+  }).join("");
+
+  /* ---------- Countdown ---------- */
+  var cdE=document.getElementById("cdEvent"),cdW=document.getElementById("cdWhen"),
+      cdD=document.getElementById("cdD"),cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"),cdS=document.getElementById("cdS");
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var now=Date.now(), next=null;
+    for(var i=0;i<KEY.length;i++){if(KEY[i].ms>now){next=KEY[i];break;}}
+    if(!next){
+      cdE.textContent="Season complete";cdW.textContent="The Lost Kingdom has closed. See you next KvK.";
+      cdD.textContent=cdH.textContent=cdM.textContent=cdS.textContent="0";return;
+    }
+    var diff=next.ms-now;
+    cdE.textContent=next.title;
+    cdW.textContent=next.label+" UTC";
+    cdD.textContent=Math.floor(diff/DAY);
+    cdH.textContent=pad(Math.floor(diff%DAY/HOUR));
+    cdM.textContent=pad(Math.floor(diff%HOUR/60000));
+    cdS.textContent=pad(Math.floor(diff%60000/1000));
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---------- Ruins / Altar cycles ---------- */
+  function fmtUTC(ms){
+    var d=new Date(ms),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+        mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return days[d.getUTCDay()]+" "+d.getUTCDate()+" "+mon[d.getUTCMonth()]+" · "+
+      pad(d.getUTCHours())+":"+pad(d.getUTCMinutes())+" UTC";
+  }
+  function inText(ms){
+    var diff=ms-Date.now();
+    if(diff<=0)return "now";
+    var d=Math.floor(diff/DAY),h=Math.floor(diff%DAY/HOUR),m=Math.floor(diff%HOUR/60000);
+    if(d>0)return "in "+d+"d "+h+"h";
+    if(h>0)return "in "+h+"h "+m+"m";
+    return "in "+m+"m";
+  }
+  function cycle(anchorISO,periodH,nextEl,inEl,listEl){
+    var anchor=Date.parse(anchorISO),period=periodH*HOUR,now=Date.now(),first=anchor;
+    if(now>anchor){first=anchor+Math.ceil((now-anchor)/period)*period;}
+    document.getElementById(nextEl).textContent=fmtUTC(first);
+    document.getElementById(inEl).textContent=inText(first);
+    var html="";
+    for(var i=1;i<=5;i++){
+      var t=first+i*period;
+      html+="<li><span>"+fmtUTC(t)+"</span><span>"+inText(t)+"</span></li>";
+    }
+    document.getElementById(listEl).innerHTML=html;
+  }
+  function cycles(){
+    cycle("2027-01-21T15:00:00Z",40,"ruinsNext","ruinsIn","ruinsList");
+    cycle("2027-02-03T15:00:00Z",86,"altarNext","altarIn","altarList");
+  }
+  cycles();setInterval(cycles,60000);
+
+  /* ---------- Reveal + counters + bars ---------- */
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(el){
+    var target=+el.getAttribute("data-count");
+    if(reduced){el.textContent=target;return;}
+    var start=null;
+    function step(ts){
+      if(!start)start=ts;
+      var p=Math.min((ts-start)/1200,1);
+      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        e.target.classList.add("in");
+        e.target.querySelectorAll("[data-count]").forEach(countUp);
+        e.target.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+        io.unobserve(e.target);
+      });
+    },{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+  }else{
+    document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+    document.querySelectorAll("[data-count]").forEach(countUp);
+    document.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});
+  }
+
+  /* ---------- Training planner ---------- */
+  var BATCHES=[
+    {name:"50,000 T5",base:37},{name:"20,000 T5",base:15},
+    {name:"50,000 T4",base:26},{name:"20,000 T4",base:10}
+  ];
+  var speedEl=document.getElementById("speed"),readyEl=document.getElementById("readyBy"),
+      expEl=document.getElementById("expansions"),outEl=document.getElementById("trainOut");
+  function fmtDate(ms){
+    var d=new Date(ms),days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+        mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return days[d.getDay()]+" "+d.getDate()+" "+mon[d.getMonth()]+" "+d.getFullYear();
+  }
+  function plan(){
+    var speed=parseFloat(speedEl.value);if(isNaN(speed)||speed<0)speed=0;
+    var parts=(readyEl.value||"2027-01-19").split("-");
+    var ready=new Date(+parts[0],+parts[1]-1,+parts[2],23,59).getTime();
+    var now=Date.now();
+    outEl.innerHTML=BATCHES.map(function(b){
+      var days=b.base*(expEl.checked?1:1.3)/(1+speed/100);
+      var start=ready-days*DAY;
+      var whole=Math.floor(days),hrs=Math.round((days-whole)*24);
+      var dur=whole+"d"+(hrs?" "+hrs+"h":"");
+      var pill;
+      if(start<now){pill='<span class="pill late">Start passed</span>';}
+      else{
+        var inD=Math.ceil((start-now)/DAY);
+        pill='<span class="pill ok">'+(inD<=0?"Start today":"In "+inD+"d")+"</span>";
+      }
+      return '<div class="row"><span class="d">'+b.name+'</span>'+
+        '<span class="t">Start training<small>Duration ≈ '+dur+" at "+speed+"% bonus"+
+        (expEl.checked?", expansions on":", no expansions")+"</small></span>"+
+        '<span class="start"><b>'+fmtDate(start)+"</b>"+pill+"</span></div>";
+    }).join("");
+  }
+  [speedEl,readyEl,expEl].forEach(function(el){
+    el.addEventListener("input",plan);el.addEventListener("change",plan);
+  });
+  plan();
+
+  /* ---------- Checklist (saved on device) ---------- */
+  var TASKS=[
+    {t:"Complete the KvK readiness form",s:"Crystal tech, availability, farms and fillers — leadership plans from it."},
+    {t:"Save speedups & resources",s:"Hold training and healing speedups for the Lost Kingdom. Top up RSS from farms."},
+    {t:"Plan troop training",s:"Use the planner above so queues land in the 19–20 Jan Troop Training window."},
+    {t:"Stockpile AP for Marauders",s:"Marauders run 15–16 Jan inside the Lost Kingdom. Bank AP now."},
+    {t:"Join Discord announcements",s:"Pass openings, Ruins and Altar calls go out there first. Notifications on."}
+  ];
+  var checksEl=document.getElementById("checks"),done=TASKS.map(function(){return false;});
+  try{var saved=JSON.parse(localStorage.getItem("bp2924-checklist")||"[]");done=TASKS.map(function(_,i){return !!saved[i];});}catch(e){}
+  function renderChecks(){
+    checksEl.innerHTML=TASKS.map(function(task,i){
+      return '<button type="button" class="check'+(done[i]?" done":"")+'" data-i="'+i+
+        '" aria-pressed="'+done[i]+'"><span class="box">'+(done[i]?"✓":"")+"</span>"+
+        "<span><b>"+task.t+"</b><small>"+task.s+"</small></span></button>";
+    }).join("");
+    var n=done.filter(Boolean).length;
+    document.getElementById("progFill").style.width=(n/TASKS.length*100)+"%";
+    document.getElementById("progBar").setAttribute("aria-valuenow",n);
+    document.getElementById("progLabel").textContent=
+      n===TASKS.length?"All 5 done — see you in the Lost Kingdom. ⚓":n+" of 5 done";
+    checksEl.querySelectorAll(".check").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var i=+btn.getAttribute("data-i");done[i]=!done[i];try{localStorage.setItem("bp2924-checklist",JSON.stringify(done));}catch(e){}renderChecks();
+      });
+    });
+  }
+  renderChecks();
+
+  /* ---------- Discord summary ---------- */
+  var DISCORD=[
+    "⚓ **THE BLACK PEARL — KINGDOM 2924 KvK** ⚓",
+    "**March of the Legions · all times UTC**",
+    "",
+    "📋 Mon 4 Jan — KvK registration",
+    "🎲 Wed 13 Jan 00:00 — Matchmaking reveal",
+    "🏰 Fri 15 Jan 00:00 — Lost Kingdom opens (Pre-KvK inside LK)",
+    "　15–16 Jan Marauders · 17–18 Jan Encampments · 19–20 Jan Troop Training",
+    "🏛️ Thu 21 Jan 15:00 — First Ancient Ruins (then every 40h)",
+    "⚔️ Fri 22 Jan 15:00 — Pass 4 (Zone 5)",
+    "⚔️ Fri 22 Jan 18:00 — Pass 5 unseals (Zone 6)",
+    "⚔️ Fri 29 Jan 15:00 — Pass 6 (Zone 7)",
+    "⚔️ Mon 1 Feb 15:00 — Pass 7 (Altars)",
+    "🔥 Wed 3 Feb 15:00 — First Altar of Darkness (then every 86h)",
+    "👑 Thu 11 Feb 15:00 — Pass 8, King's Land opens",
+    "🔥 Sun 14 Feb 09:00 — Altar of Darkness",
+    "🏆 Sun 14 Feb 15:00 — Ziggurat capture",
+    "⚔️ Thu 18 Feb 15:00 — Pass 8 unseals",
+    "🏁 Sat 6 Mar — Lost Kingdom ends (51 days)",
+    "",
+    "📝 Readiness form: https://docs.google.com/forms/d/e/1FAIpQLSfFDXBfpvKr8P_D7wC5TNg0tO2TgmIyiYvJ5yiH3o4gxPQvTw/viewform",
+    "🛡️ Pilot cover is our gap — only 5 of 40 have a pilot. Volunteer in Discord.",
+    "",
+    "*Dates estimated from the provisional March of the Legions calendar — check the in-game Chronicle.*",
+    "**ONE KINGDOM. ONE FLEET. ONE VICTORY.**"
+  ].join("\n");
+  document.getElementById("discordText").textContent=DISCORD;
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var msg=document.getElementById("copyMsg");
+    function ok(){msg.textContent="Copied — paste it into Discord.";}
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=DISCORD;ta.style.position="fixed";ta.style.opacity="0";
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");ok();}
+      catch(e){msg.textContent="Copy failed — select the text above manually.";}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(DISCORD).then(ok,fallback);
+    }else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
